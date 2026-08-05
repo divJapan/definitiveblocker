@@ -1,0 +1,55 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout codice
+        uses: actions/checkout@v4
+
+      - name: Imposta JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Imposta Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Rendi eseguibile gradlew
+        run: chmod +x ./gradlew || true
+
+      - name: Compila APK debug
+        run: |
+          if [ -f "./gradlew" ]; then
+            ./gradlew assembleDebug --no-daemon
+          else
+            gradle assembleDebug --no-daemon
+          fi
+
+      - name: Trova l'APK generato
+        id: findapk
+        run: echo "path=$(find app/build/outputs/apk/debug -name '*.apk' | head -n 1)" >> $GITHUB_OUTPUT
+
+      - name: Carica APK come artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lanza-blocker-apk
+          path: ${{ steps.findapk.outputs.path }}
+
+      - name: Crea Release con APK allegato
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Lanza Blocker build ${{ github.run_number }}
+          files: ${{ steps.findapk.outputs.path }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

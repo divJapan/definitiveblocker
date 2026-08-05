@@ -1,0 +1,55 @@
+<resources>
+    <string name="app_name">Lanza Blocker</string>
+
+    <string name="pin_setup_title">Imposta un PIN</string>
+    <string name="pin_setup_subtitle">Ti servirà per sbloccare l\'app</string>
+    <string name="pin_confirm_hint">Conferma PIN</string>
+    <string name="pin_hint">Inserisci PIN (min 4 cifre)</string>
+    <string name="btn_save">Salva</string>
+    <string name="pin_mismatch">I PIN non coincidono</string>
+    <string name="pin_too_short">Il PIN deve avere almeno 4 cifre</string>
+
+    <string name="unlock_title">Lanza Blocker</string>
+    <string name="unlock_with_fingerprint">Sblocca con impronta</string>
+    <string name="btn_unlock">Sblocca</string>
+    <string name="pin_wrong">PIN errato</string>
+
+    <string name="biometric_prompt_title">Sblocca Lanza Blocker</string>
+    <string name="biometric_prompt_subtitle">Usa la tua impronta digitale</string>
+    <string name="biometric_prompt_negative">Usa il PIN</string>
+
+    <string name="folders_title">Le tue cartelle</string>
+    <string name="new_folder">Nuova cartella</string>
+    <string name="folder_name_hint">Nome cartella</string>
+    <string name="btn_create">Crea</string>
+    <string name="btn_cancel">Annulla</string>
+    <string name="no_folders">Nessuna cartella. Tocca + per crearne una.</string>
+
+    <string name="add_photos">Aggiungi foto</string>
+    <string name="delete_from_gallery_title">Eliminare dalla galleria?</string>
+    <string name="delete_from_gallery_message">Vuoi eliminare le foto originali dalla galleria del telefono? Rimarranno comunque salvate qui in Lanza Blocker.</string>
+    <string name="btn_delete">Elimina</string>
+    <string name="btn_keep">Mantieni</string>
+    <string name="set_as_cover">Imposta come copertina</string>
+    <string name="delete_photo">Elimina dalla cartella</string>
+    <string name="no_photos">Nessuna foto. Tocca + per aggiungerne.</string>
+    <string name="confirm_delete_photo_title">Eliminare la foto?</string>
+    <string name="confirm_delete_photo_message">Verrà rimossa da questa cartella di Lanza Blocker.</string>
+
+    <string name="menu_rename_folder">Rinomina cartella</string>
+    <string name="menu_delete_folder">Elimina cartella</string>
+    <string name="menu_change_cover">Cambia foto di copertina</string>
+    <string name="folder_options">Opzioni cartella</string>
+    <string name="no_photos_for_cover">Aggiungi prima delle foto a questa cartella</string>
+    <string name="search_album_hint">Cerca un album…</string>
+    <string name="toggle_grid_columns">Cambia numero di colonne</string>
+    <string name="confirm_delete_folder_title">Eliminare la cartella?</string>
+    <string name="confirm_delete_folder_message">Tutte le foto al suo interno verranno eliminate da Lanza Blocker.</string>
+
+    <string name="restore_to_gallery">Riporta in galleria</string>
+    <string name="restore_to_gallery_message">La foto verrà copiata nella galleria pubblica del telefono. Vuoi anche rimuoverla da Lanza Blocker?</string>
+    <string name="restore_success">Foto riportata nella galleria</string>
+    <string name="restore_failed">Non è stato possibile riportare la foto in galleria</string>
+    <string name="btn_restore">Copia soltanto</string>
+    <string name="btn_restore_and_remove">Copia e rimuovi da qui</string>
+</resources>
