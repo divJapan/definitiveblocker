@@ -68,6 +68,13 @@ class ZoomableImageView @JvmOverloads constructor(
         scaleType = ScaleType.MATRIX
     }
 
+    override fun setImageDrawable(drawable: android.graphics.drawable.Drawable?) {
+        super.setImageDrawable(drawable)
+        // Ogni volta che arriva una nuova immagine (es. da Glide), riparte
+        // da zoom normale invece di mantenere lo zoom della foto precedente.
+        post { resetZoom() }
+    }
+
     override fun onTouchEvent(event: MotionEvent): Boolean {
         scaleDetector.onTouchEvent(event)
         gestureDetector.onTouchEvent(event)

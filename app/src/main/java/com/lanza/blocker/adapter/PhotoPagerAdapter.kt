@@ -4,10 +4,6 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.bumptech.glide.load.DataSource
-import com.bumptech.glide.load.engine.GlideException
-import com.bumptech.glide.request.RequestListener
-import com.bumptech.glide.request.target.Target
 import com.lanza.blocker.databinding.ItemPhotoPageBinding
 import java.io.File
 
@@ -27,21 +23,11 @@ class PhotoPagerAdapter(
         val imageView = holder.binding.ivFull
         imageView.onSingleTap = onSingleTap
 
+        // ZoomableImageView resetta da sola lo zoom quando riceve una nuova
+        // immagine (vedi override di setImageDrawable), quindi qui basta
+        // il caricamento semplice, senza listener aggiuntivi.
         Glide.with(imageView)
             .load(photos[position])
-            .listener(object : RequestListener<android.graphics.drawable.Drawable> {
-                override fun onLoadFailed(
-                    e: GlideException?, model: Any?, target: Target<android.graphics.drawable.Drawable>?, isFirstResource: Boolean
-                ): Boolean = false
-
-                override fun onResourceReady(
-                    resource: android.graphics.drawable.Drawable?, model: Any?,
-                    target: Target<android.graphics.drawable.Drawable>?, dataSource: DataSource?, isFirstResource: Boolean
-                ): Boolean {
-                    imageView.post { imageView.resetZoom() }
-                    return false
-                }
-            })
             .into(imageView)
     }
 
